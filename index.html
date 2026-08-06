@@ -1,0 +1,2069 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BLOOM — Rose to Couture Lipstick</title>
+  <meta name="description" content="A cinematic luxury scroll experience depicting the transformation of a blooming rose into couture lipstick.">
+  
+  <!-- Premium Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Outfit:wght@100;200;300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Lenis CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/lenis@1.1.9/dist/lenis.css">
+
+  <style>
+    :root {
+      --bg-dark: #080406;
+      --bg-deep: #0d0709;
+      --text-light: #f8f0ea;
+      --text-muted: rgba(248, 240, 234, 0.6);
+      --accent-gold: #d4a574;
+      --accent-rose: #8a1a30;
+      --accent-rose-light: #c2385a;
+      --accent-champagne: #e8c9a0;
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-sans: 'Outfit', system-ui, -apple-system, sans-serif;
+      --glow-gold: rgba(212, 165, 116, 0.4);
+      --glow-rose: rgba(194, 56, 90, 0.3);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    html, body {
+      width: 100%;
+      background-color: var(--bg-dark);
+      color: var(--text-light);
+      font-family: var(--font-sans);
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    ::selection {
+      background: var(--accent-rose);
+      color: var(--text-light);
+    }
+
+    /* ================================================================ */
+    /*  GLASSMORPHISM NAVBAR                                             */
+    /* ================================================================ */
+    .navbar {
+      position: fixed;
+      top: 0; left: 0; width: 100%;
+      z-index: 500;
+      padding: 0 3rem;
+      transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .navbar.scrolled {
+      background: rgba(8, 4, 6, 0.75);
+      backdrop-filter: blur(20px) saturate(1.4);
+      -webkit-backdrop-filter: blur(20px) saturate(1.4);
+      border-bottom: 1px solid rgba(212, 165, 116, 0.1);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+    }
+
+    .navbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 80px;
+      max-width: 1440px;
+      margin: 0 auto;
+    }
+
+    .nav-logo {
+      font-family: var(--font-display);
+      font-size: 28px; font-weight: 600;
+      letter-spacing: 6px;
+      color: var(--accent-gold);
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: all 0.4s ease;
+    }
+
+    .nav-logo:hover { text-shadow: 0 0 20px var(--glow-gold); }
+
+    .nav-links {
+      display: flex; align-items: center;
+      gap: 2.5rem; list-style: none;
+    }
+
+    .nav-links a {
+      font-family: var(--font-sans);
+      font-size: 13px; font-weight: 400;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      text-decoration: none;
+      position: relative;
+      padding: 8px 0;
+      transition: color 0.4s ease;
+    }
+
+    .nav-links a::before {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 50%;
+      width: 0; height: 1px;
+      background: var(--accent-gold);
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      transform: translateX(-50%);
+    }
+
+    .nav-links a:hover { color: var(--text-light); }
+    .nav-links a:hover::before { width: 100%; }
+
+    .nav-cta-btn {
+      font-size: 12px !important; font-weight: 500 !important;
+      letter-spacing: 3px !important;
+      color: var(--bg-dark) !important;
+      background: linear-gradient(135deg, var(--accent-gold), var(--accent-champagne));
+      padding: 12px 28px !important;
+      border-radius: 50px;
+      box-shadow: 0 4px 15px var(--glow-gold);
+      transition: all 0.4s ease !important;
+    }
+
+    .nav-cta-btn::before { display: none !important; }
+
+    .nav-cta-btn:hover {
+      transform: translateY(-2px) !important;
+      box-shadow: 0 8px 25px var(--glow-gold);
+      color: var(--bg-dark) !important;
+    }
+
+    .nav-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 6px; cursor: pointer; padding: 8px; z-index: 600;
+    }
+
+    .nav-toggle span {
+      width: 28px; height: 1.5px;
+      background: var(--accent-gold);
+      transition: all 0.3s ease;
+    }
+
+    /* ================================================================ */
+    /*  SCROLL PROGRESS BAR                                             */
+    /* ================================================================ */
+    .progress-bar {
+      position: fixed;
+      top: 0; right: 0;
+      width: 3px; height: 0vh;
+      background: linear-gradient(to bottom, var(--accent-gold), var(--accent-rose-light));
+      z-index: 501;
+      box-shadow: 0 0 12px var(--glow-gold), 0 0 24px var(--glow-rose);
+      transition: height 0.05s linear;
+    }
+
+    /* ================================================================ */
+    /*  CURSOR GLOW                                                     */
+    /* ================================================================ */
+    .cursor-glow {
+      position: fixed;
+      width: 350px; height: 350px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(212, 165, 116, 0.07) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 499;
+      transform: translate(-50%, -50%);
+      transition: opacity 0.3s ease;
+    }
+
+    /* ================================================================ */
+    /*  FLOATING PARTICLES                                              */
+    /* ================================================================ */
+    .particles-container {
+      position: fixed; inset: 0;
+      pointer-events: none; z-index: 1; overflow: hidden;
+    }
+
+    .particle {
+      position: absolute;
+      width: 3px; height: 3px;
+      background: var(--accent-gold);
+      border-radius: 50%;
+      opacity: 0;
+      animation: floatParticle 8s infinite ease-in-out;
+    }
+
+    @keyframes floatParticle {
+      0% { opacity: 0; transform: translateY(100vh) scale(0) rotateZ(0deg); }
+      20% { opacity: 0.5; }
+      80% { opacity: 0.2; }
+      100% { opacity: 0; transform: translateY(-10vh) scale(1) rotateZ(360deg); }
+    }
+
+    /* ================================================================ */
+    /*  LOADING SCREEN - 3D Rotating Text                               */
+    /* ================================================================ */
+    #loader {
+      position: fixed; inset: 0;
+      background: var(--bg-dark);
+      z-index: 1000;
+      display: flex; flex-direction: column;
+      justify-content: center; align-items: center;
+      gap: 2rem;
+      perspective: 800px;
+      transition: opacity 1s ease, visibility 1s ease;
+    }
+
+    #loader.hidden { opacity: 0; visibility: hidden; }
+
+    .loader-title {
+      font-family: var(--font-display);
+      font-size: 64px; font-weight: 500;
+      letter-spacing: 16px;
+      color: var(--accent-gold);
+      text-shadow: 0 0 50px var(--glow-gold);
+      animation: loader3dSpin 3s ease-in-out infinite;
+    }
+
+    @keyframes loader3dSpin {
+      0%, 100% { transform: rotateY(0deg) rotateX(0deg); text-shadow: 0 0 50px var(--glow-gold); }
+      25% { transform: rotateY(8deg) rotateX(-3deg); }
+      50% { transform: rotateY(0deg) rotateX(0deg); text-shadow: 0 0 80px var(--glow-gold), 0 0 120px var(--glow-rose); }
+      75% { transform: rotateY(-8deg) rotateX(3deg); }
+    }
+
+    .loader-bar-bg {
+      width: 240px; height: 2px;
+      background: rgba(248, 240, 234, 0.08);
+      overflow: hidden; border-radius: 4px;
+    }
+
+    .loader-bar-fill {
+      width: 0%; height: 100%;
+      background: linear-gradient(90deg, var(--accent-gold), var(--accent-rose-light));
+      transition: width 0.1s linear;
+      border-radius: 4px;
+      box-shadow: 0 0 8px var(--glow-gold);
+    }
+
+    .loader-percent {
+      font-family: var(--font-sans);
+      font-size: 14px; font-weight: 300;
+      letter-spacing: 4px;
+      color: var(--text-muted);
+    }
+
+    /* ================================================================ */
+    /*  SECTION 1: HERO                                                 */
+    /* ================================================================ */
+    #hero {
+      position: relative;
+      width: 100%; height: 100vh;
+      overflow: hidden;
+      background-color: var(--bg-dark);
+    }
+
+    .hero-container {
+      position: absolute; inset: 0;
+      width: 100%; height: 100vh;
+      display: flex; justify-content: center; align-items: center;
+      overflow: hidden;
+      perspective: 1200px;
+    }
+
+    #hero-canvas {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover; display: block; z-index: 2;
+    }
+
+    #hero-video-fallback {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover; z-index: 1; opacity: 0.9;
+    }
+
+    .hero-vignette {
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at center, transparent 30%, rgba(8, 4, 6, 0.8) 100%);
+      z-index: 3; pointer-events: none;
+    }
+
+    /* Hero Text Overlays - 3D Perspective */
+    .hero-overlay {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      display: flex; justify-content: center; align-items: center;
+      text-align: center;
+      padding: 2rem;
+      z-index: 10;
+      perspective: 1000px;
+    }
+
+    .overlay-text {
+      position: absolute;
+      opacity: 0;
+      transform: translateY(60px) rotateX(15deg) scale(0.9);
+      transition: all 1s cubic-bezier(0.16, 1, 0.3, 1);
+      transform-style: preserve-3d;
+    }
+
+    .overlay-text.active {
+      opacity: 1;
+      transform: translateY(0) rotateX(0deg) scale(1);
+    }
+
+    .text-bloom {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: clamp(80px, 14vw, 160px);
+      font-weight: 600;
+      letter-spacing: 12px;
+      background: linear-gradient(135deg, var(--text-light) 20%, var(--accent-gold) 50%, var(--accent-champagne) 80%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      filter: drop-shadow(0 8px 40px rgba(0, 0, 0, 0.9));
+      text-shadow: none;
+    }
+
+    .text-subhead {
+      font-family: var(--font-sans);
+      font-style: italic;
+      font-size: clamp(24px, 3.5vw, 36px);
+      font-weight: 200;
+      color: var(--text-light);
+      letter-spacing: 8px;
+      text-transform: uppercase;
+    }
+
+    .text-statement {
+      font-family: var(--font-display);
+      font-size: clamp(42px, 7vw, 80px);
+      font-weight: 500;
+      color: var(--text-light);
+      line-height: 1.1;
+      text-shadow: 0 4px 40px rgba(0, 0, 0, 0.9);
+    }
+
+    .overlay-corner-text {
+      position: absolute;
+      top: 12%; left: 8%;
+      font-family: var(--font-sans);
+      font-size: 15px;
+      text-transform: uppercase;
+      letter-spacing: 8px;
+      color: var(--accent-gold);
+      opacity: 0;
+      transition: opacity 0.6s ease;
+    }
+
+    .overlay-corner-text.active { opacity: 1; }
+
+    /* Scroll Indicator */
+    .scroll-indicator {
+      position: absolute;
+      bottom: 50px; left: 50%;
+      transform: translateX(-50%);
+      z-index: 10;
+      display: flex; flex-direction: column; align-items: center;
+      gap: 12px;
+      font-size: 11px; letter-spacing: 5px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      pointer-events: none;
+      animation: scrollBounce 2s ease-in-out infinite;
+    }
+
+    @keyframes scrollBounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(8px); }
+    }
+
+    .scroll-line {
+      width: 1px; height: 40px;
+      background: linear-gradient(to bottom, var(--accent-gold), transparent);
+    }
+
+    /* ================================================================ */
+    /*  SECTION DIVIDER                                                 */
+    /* ================================================================ */
+    .section-divider {
+      width: 100%; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--accent-gold), transparent);
+      opacity: 0.3;
+    }
+
+    /* ================================================================ */
+    /*  3D PRODUCT SHOWCASE (NEW!)                                      */
+    /* ================================================================ */
+    #product-showcase {
+      position: relative;
+      min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      background: var(--bg-dark);
+      overflow: hidden;
+      padding: 6rem 2rem;
+      perspective: 1400px;
+    }
+
+    .showcase-bg-glow {
+      position: absolute;
+      width: 600px; height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(212, 165, 116, 0.08) 0%, transparent 70%);
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      animation: glowPulse 4s ease-in-out infinite;
+    }
+
+    @keyframes glowPulse {
+      0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.6; }
+      50% { transform: translate(-50%, -50%) scale(1.2); opacity: 1; }
+    }
+
+    .showcase-inner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8rem;
+      max-width: 1300px;
+      width: 100%;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* 3D Rotating Product */
+    .product-3d-stage {
+      width: 450px; height: 550px;
+      position: relative;
+      perspective: 1200px;
+      flex-shrink: 0;
+    }
+
+    .product-3d-wrapper {
+      width: 100%; height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.1s ease-out;
+    }
+
+    .product-3d-img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      border-radius: 12px;
+      box-shadow:
+        0 40px 80px rgba(0, 0, 0, 0.5),
+        0 0 60px var(--glow-gold),
+        0 0 120px rgba(212, 165, 116, 0.15);
+      transition: box-shadow 0.4s ease;
+    }
+
+    .product-3d-wrapper:hover .product-3d-img {
+      box-shadow:
+        0 50px 100px rgba(0, 0, 0, 0.6),
+        0 0 80px var(--glow-gold),
+        0 0 160px rgba(212, 165, 116, 0.25);
+    }
+
+    /* Reflection */
+    .product-reflection {
+      position: absolute;
+      bottom: -60%; left: 0;
+      width: 100%; height: 100%;
+      transform: scaleY(-1);
+      opacity: 0.15;
+      overflow: hidden;
+      border-radius: 12px;
+      mask-image: linear-gradient(to top, rgba(0,0,0,0.4) 0%, transparent 50%);
+      -webkit-mask-image: linear-gradient(to top, rgba(0,0,0,0.4) 0%, transparent 50%);
+      pointer-events: none;
+    }
+
+    .product-reflection img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      filter: blur(4px);
+    }
+
+    /* Floating Ring Around Product */
+    .product-orbit-ring {
+      position: absolute;
+      width: 120%; height: 120%;
+      top: -10%; left: -10%;
+      border: 1px solid rgba(212, 165, 116, 0.15);
+      border-radius: 50%;
+      transform-style: preserve-3d;
+      animation: orbitSpin 12s linear infinite;
+      pointer-events: none;
+    }
+
+    .product-orbit-ring::before {
+      content: '';
+      position: absolute;
+      width: 8px; height: 8px;
+      background: var(--accent-gold);
+      border-radius: 50%;
+      top: 0; left: 50%;
+      transform: translateX(-50%);
+      box-shadow: 0 0 12px var(--accent-gold), 0 0 24px var(--glow-gold);
+    }
+
+    @keyframes orbitSpin {
+      0% { transform: rotateX(65deg) rotateZ(0deg); }
+      100% { transform: rotateX(65deg) rotateZ(360deg); }
+    }
+
+    /* Second ring */
+    .product-orbit-ring-2 {
+      position: absolute;
+      width: 140%; height: 140%;
+      top: -20%; left: -20%;
+      border: 1px solid rgba(194, 56, 90, 0.1);
+      border-radius: 50%;
+      transform-style: preserve-3d;
+      animation: orbitSpin2 18s linear infinite reverse;
+      pointer-events: none;
+    }
+
+    .product-orbit-ring-2::before {
+      content: '';
+      position: absolute;
+      width: 6px; height: 6px;
+      background: var(--accent-rose-light);
+      border-radius: 50%;
+      bottom: 0; left: 50%;
+      transform: translateX(-50%);
+      box-shadow: 0 0 12px var(--accent-rose-light);
+    }
+
+    @keyframes orbitSpin2 {
+      0% { transform: rotateX(75deg) rotateZ(0deg); }
+      100% { transform: rotateX(75deg) rotateZ(360deg); }
+    }
+
+    .showcase-text {
+      max-width: 500px;
+    }
+
+    .showcase-tag {
+      font-family: var(--font-sans);
+      font-size: 13px; font-weight: 300;
+      letter-spacing: 6px;
+      color: var(--accent-gold);
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+
+    .showcase-title {
+      font-family: var(--font-display);
+      font-size: clamp(46px, 5vw, 68px);
+      font-weight: 600;
+      color: var(--text-light);
+      line-height: 1.1;
+      margin-bottom: 2rem;
+      letter-spacing: 1px;
+    }
+
+    .showcase-desc {
+      font-size: 18px;
+      color: var(--text-muted);
+      line-height: 1.9;
+      font-weight: 300;
+      margin-bottom: 3rem;
+    }
+
+    .showcase-stats {
+      display: flex; gap: 3rem;
+    }
+
+    .stat-item {
+      text-align: center;
+    }
+
+    .stat-number {
+      font-family: var(--font-display);
+      font-size: 42px; font-weight: 600;
+      color: var(--accent-gold);
+      display: block;
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+
+    .stat-label {
+      font-size: 12px; letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      font-weight: 300;
+    }
+
+    /* ================================================================ */
+    /*  SECTION 2: STICKY EXPLAINER                                     */
+    /* ================================================================ */
+    #explainer {
+      position: relative; width: 100%;
+      background-color: var(--bg-dark);
+    }
+
+    .explainer-wrapper {
+      display: flex; width: 100%;
+    }
+
+    .explainer-left {
+      width: 50%; height: 100vh;
+      position: sticky; top: 0; left: 0;
+      overflow: hidden; background: #000;
+    }
+
+    .explainer-img-container {
+      width: 100%; height: 100%;
+      position: relative;
+      perspective: 800px;
+    }
+
+    .explainer-img {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transition: opacity 1s ease-in-out, transform 1.5s cubic-bezier(0.16, 1, 0.3, 1);
+      transform: scale(1.1) rotateY(3deg);
+      filter: brightness(0.85);
+    }
+
+    .explainer-img.active {
+      opacity: 1;
+      transform: scale(1) rotateY(0deg);
+      filter: brightness(1);
+    }
+
+    .explainer-right { width: 50%; }
+
+    .explainer-panel {
+      min-height: 100vh;
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 5rem 6rem;
+      border-bottom: 1px solid rgba(248, 240, 234, 0.04);
+      position: relative;
+    }
+
+    .explainer-panel::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 50%;
+      transform: translateY(-50%);
+      width: 3px; height: 0;
+      background: linear-gradient(to bottom, var(--accent-gold), var(--accent-rose-light));
+      border-radius: 4px;
+      transition: height 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .explainer-panel.in-view::before { height: 60%; }
+
+    .panel-num {
+      font-family: var(--font-sans);
+      font-size: 13px; letter-spacing: 6px;
+      color: var(--accent-gold);
+      margin-bottom: 2rem;
+      text-transform: uppercase;
+      font-weight: 300;
+    }
+
+    .panel-title {
+      font-family: var(--font-display);
+      font-size: clamp(44px, 5vw, 68px);
+      font-weight: 500;
+      line-height: 1.1;
+      margin-bottom: 2rem;
+      color: var(--text-light);
+      letter-spacing: 2px;
+    }
+
+    .panel-body {
+      font-family: var(--font-sans);
+      font-size: 18px; line-height: 1.9;
+      color: var(--text-muted);
+      font-weight: 300;
+      max-width: 480px;
+      letter-spacing: 0.5px;
+    }
+
+    /* ================================================================ */
+    /*  SECTION 3: HORIZONTAL CRAFTSMANSHIP RAIL                        */
+    /* ================================================================ */
+    #horizontal-rail {
+      position: relative; width: 100%; height: 100vh;
+      overflow: hidden; background: #050203;
+    }
+
+    .rail-track {
+      display: flex; width: 400vw; height: 100vh;
+    }
+
+    .rail-panel {
+      width: 100vw; height: 100vh;
+      position: relative;
+      display: flex; align-items: center; justify-content: center;
+      padding: 4rem;
+      overflow: hidden; flex-shrink: 0;
+    }
+
+    .rail-bg-video {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      filter: brightness(0.35) contrast(1.1);
+    }
+
+    .rail-content {
+      position: relative; z-index: 2;
+      max-width: 620px; text-align: center;
+      backdrop-filter: blur(16px) saturate(1.3);
+      background: rgba(8, 4, 6, 0.55);
+      padding: 4rem 3.5rem;
+      border: 1px solid rgba(212, 165, 116, 0.15);
+      border-radius: 8px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+      transition: transform 0.6s ease, box-shadow 0.6s ease;
+      transform-style: preserve-3d;
+    }
+
+    .rail-content:hover {
+      transform: translateY(-6px) rotateX(2deg);
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5), 0 0 40px var(--glow-gold);
+    }
+
+    .rail-subtitle {
+      font-family: var(--font-sans);
+      font-size: 13px; letter-spacing: 6px;
+      color: var(--accent-gold);
+      margin-bottom: 1.5rem;
+      text-transform: uppercase;
+      font-weight: 300;
+    }
+
+    .rail-heading {
+      font-family: var(--font-display);
+      font-size: 48px; font-weight: 500;
+      margin-bottom: 1.5rem;
+      color: var(--text-light);
+      letter-spacing: 1px;
+    }
+
+    .rail-desc {
+      font-size: 17px; line-height: 1.8;
+      color: var(--text-muted); font-weight: 300;
+    }
+
+    /* ================================================================ */
+    /*  SECTION 4: PARALLAX STATEMENT                                   */
+    /* ================================================================ */
+    #parallax-statement {
+      position: relative;
+      min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden; padding: 8rem 2rem;
+      perspective: 1000px;
+    }
+
+    .parallax-video {
+      position: absolute;
+      top: -20%; left: 0;
+      width: 100%; height: 140%;
+      object-fit: cover;
+      filter: brightness(0.25) saturate(1.2);
+      z-index: 1;
+    }
+
+    .statement-content {
+      position: relative; z-index: 2;
+      max-width: 1000px; text-align: center; padding: 0 2rem;
+      transform-style: preserve-3d;
+    }
+
+    .statement-quote {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: clamp(44px, 7vw, 82px);
+      font-weight: 500;
+      line-height: 1.15;
+      margin-bottom: 3rem;
+      background: linear-gradient(135deg, var(--text-light) 30%, var(--accent-gold) 60%, var(--accent-champagne) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      filter: drop-shadow(0 4px 30px rgba(0,0,0,0.9));
+    }
+
+    .statement-author {
+      font-family: var(--font-sans);
+      font-size: 14px; letter-spacing: 6px;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      font-weight: 300;
+    }
+
+    .statement-line {
+      width: 60px; height: 1px;
+      background: var(--accent-gold);
+      margin: 0 auto 2rem auto;
+      opacity: 0.6;
+    }
+
+    /* ================================================================ */
+    /*  SECTION 5: 3D TILT CARD COLUMNS                                 */
+    /* ================================================================ */
+    #reverse-columns {
+      padding: 10rem 4rem;
+      background: var(--bg-dark);
+      overflow: hidden;
+    }
+
+    .section-header { text-align: center; margin-bottom: 6rem; }
+
+    .section-tag {
+      font-family: var(--font-sans);
+      font-size: 13px; letter-spacing: 6px;
+      color: var(--accent-gold);
+      text-transform: uppercase;
+      font-weight: 300; display: block;
+      margin-bottom: 1.5rem;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(44px, 5vw, 64px);
+      font-weight: 500;
+      color: var(--text-light);
+      letter-spacing: 2px;
+    }
+
+    .columns-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 3rem;
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+
+    /* 3D Tilt Card */
+    .col-card {
+      position: relative;
+      overflow: visible;
+      border-radius: 8px;
+      perspective: 1000px;
+    }
+
+    .col-card-inner {
+      position: relative;
+      width: 100%; height: 560px;
+      overflow: hidden;
+      border-radius: 8px;
+      transform-style: preserve-3d;
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    }
+
+    .col-card-inner:hover {
+      box-shadow:
+        0 30px 60px rgba(0, 0, 0, 0.4),
+        0 0 30px var(--glow-gold);
+    }
+
+    .col-img {
+      width: 100%; height: 120%;
+      object-fit: cover;
+      transition: transform 1s cubic-bezier(0.16, 1, 0.3, 1), filter 0.6s ease;
+      filter: brightness(0.85);
+    }
+
+    .col-card-inner:hover .col-img {
+      transform: scale(1.1);
+      filter: brightness(1.05);
+    }
+
+    /* Shine overlay on hover */
+    .col-card-inner::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,0.15) 0%, transparent 50%, transparent 100%);
+      opacity: 0;
+      transition: opacity 0.5s ease;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .col-card-inner:hover::after { opacity: 1; }
+
+    .col-caption { padding: 1.8rem 0; }
+
+    .col-title {
+      font-family: var(--font-display);
+      font-size: 28px; font-weight: 500;
+      margin-bottom: 0.6rem;
+      color: var(--text-light);
+    }
+
+    .col-text {
+      font-size: 15px;
+      color: var(--text-muted);
+      line-height: 1.7; font-weight: 300;
+    }
+
+    /* ================================================================ */
+    /*  SECTION 6: 3D FLIP COLLECTION CARDS                             */
+    /* ================================================================ */
+    #look-grid {
+      padding: 10rem 4rem;
+      background: var(--bg-deep);
+      perspective: 1400px;
+    }
+
+    .grid-header {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 6rem auto;
+    }
+
+    .grid-tag {
+      font-family: var(--font-sans);
+      font-size: 13px; letter-spacing: 6px;
+      color: var(--accent-gold);
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+      display: block; font-weight: 300;
+    }
+
+    .grid-main-title {
+      font-family: var(--font-display);
+      font-size: clamp(48px, 6vw, 68px);
+      font-weight: 600;
+      color: var(--text-light);
+      letter-spacing: 2px;
+    }
+
+    .grid-subtitle {
+      font-size: 17px;
+      color: var(--text-muted);
+      margin-top: 1.5rem;
+      font-weight: 300; line-height: 1.7;
+    }
+
+    .cards-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2.5rem;
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+
+    /* 3D Hover Card */
+    .look-card {
+      background: rgba(18, 9, 12, 0.8);
+      border: 1px solid rgba(248, 240, 234, 0.06);
+      border-radius: 10px;
+      overflow: hidden;
+      transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
+      transform-style: preserve-3d;
+      perspective: 1000px;
+    }
+
+    /* Animated gradient border */
+    .look-card::before {
+      content: '';
+      position: absolute; inset: -2px;
+      border-radius: 12px;
+      background: conic-gradient(from var(--card-angle, 0deg), var(--accent-gold), var(--accent-rose-light), var(--accent-champagne), var(--accent-gold));
+      opacity: 0;
+      transition: opacity 0.5s ease;
+      z-index: -1;
+      animation: cardBorderSpin 4s linear infinite;
+    }
+
+    @keyframes cardBorderSpin {
+      0% { --card-angle: 0deg; }
+      100% { --card-angle: 360deg; }
+    }
+
+    @property --card-angle {
+      syntax: '<angle>';
+      initial-value: 0deg;
+      inherits: false;
+    }
+
+    .look-card:hover {
+      transform: translateY(-16px) rotateX(3deg) rotateY(-2deg);
+      border-color: transparent;
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6), 0 0 40px var(--glow-gold);
+    }
+
+    .look-card:hover::before { opacity: 1; }
+
+    .look-card-img-wrap {
+      width: 100%; height: 420px;
+      overflow: hidden;
+    }
+
+    .look-card-img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .look-card:hover .look-card-img { transform: scale(1.12); }
+
+    .look-card-info { padding: 2.5rem; }
+
+    .look-card-badge {
+      font-size: 11px; letter-spacing: 4px;
+      color: var(--accent-gold);
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+      display: block; font-weight: 300;
+    }
+
+    .look-card-name {
+      font-family: var(--font-display);
+      font-size: 30px; font-weight: 500;
+      margin-bottom: 1rem;
+      color: var(--text-light);
+    }
+
+    .look-card-desc {
+      font-size: 15px;
+      color: var(--text-muted);
+      line-height: 1.7; font-weight: 300;
+    }
+
+    /* ================================================================ */
+    /*  SECTION 7: NEWSLETTER                                           */
+    /* ================================================================ */
+    #newsletter {
+      position: relative;
+      padding: 12rem 2rem;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden; background: var(--bg-dark);
+    }
+
+    .newsletter-bg-video {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      filter: brightness(0.2) blur(3px);
+      z-index: 1;
+    }
+
+    .newsletter-box {
+      position: relative; z-index: 2;
+      max-width: 700px; width: 100%;
+      text-align: center;
+      backdrop-filter: blur(20px) saturate(1.4);
+      background: rgba(8, 4, 6, 0.65);
+      padding: 5rem 4rem;
+      border: 1px solid rgba(212, 165, 116, 0.2);
+      border-radius: 14px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6), 0 0 60px var(--glow-gold);
+      transform-style: preserve-3d;
+      transition: transform 0.4s ease;
+    }
+
+    .newsletter-heading {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: clamp(40px, 5vw, 56px);
+      font-weight: 500;
+      margin-bottom: 1.5rem;
+      color: var(--text-light);
+      letter-spacing: 2px;
+    }
+
+    .newsletter-subtext {
+      font-size: 17px;
+      color: var(--text-muted);
+      margin-bottom: 3rem;
+      font-weight: 300; line-height: 1.7;
+    }
+
+    .newsletter-form {
+      display: flex; gap: 0.75rem;
+      max-width: 500px; margin: 0 auto;
+    }
+
+    .newsletter-input {
+      flex: 1;
+      padding: 1.2rem 1.5rem;
+      background: rgba(248, 240, 234, 0.04);
+      border: 1px solid rgba(248, 240, 234, 0.15);
+      border-radius: 50px;
+      color: var(--text-light);
+      font-family: var(--font-sans);
+      font-size: 15px; font-weight: 300;
+      outline: none;
+      transition: all 0.4s ease;
+    }
+
+    .newsletter-input:focus {
+      border-color: var(--accent-gold);
+      box-shadow: 0 0 20px var(--glow-gold);
+    }
+
+    .newsletter-input::placeholder { color: var(--text-muted); }
+
+    .newsletter-btn {
+      padding: 1.2rem 2.5rem;
+      background: linear-gradient(135deg, var(--accent-gold), var(--accent-champagne));
+      color: var(--bg-dark); border: none;
+      border-radius: 50px;
+      font-family: var(--font-sans);
+      font-size: 12px; font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.4s ease;
+      box-shadow: 0 4px 15px var(--glow-gold);
+      white-space: nowrap;
+    }
+
+    .newsletter-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 30px var(--glow-gold);
+    }
+
+    /* ================================================================ */
+    /*  FOOTER                                                          */
+    /* ================================================================ */
+    footer.main-footer {
+      padding: 5rem 4rem 3rem;
+      background: #030203;
+      border-top: 1px solid rgba(212, 165, 116, 0.1);
+    }
+
+    .footer-top {
+      display: flex; justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap; gap: 3rem;
+      max-width: 1300px; margin: 0 auto 3rem;
+    }
+
+    .footer-brand-col { max-width: 300px; }
+
+    .footer-logo {
+      font-family: var(--font-display);
+      font-size: 36px; font-weight: 600;
+      letter-spacing: 6px;
+      color: var(--accent-gold);
+      margin-bottom: 1rem;
+    }
+
+    .footer-tagline {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.7; font-weight: 300;
+    }
+
+    .footer-links-group { display: flex; gap: 5rem; }
+
+    .footer-col h4 {
+      font-family: var(--font-sans);
+      font-size: 12px; letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      margin-bottom: 1.5rem; font-weight: 400;
+    }
+
+    .footer-col ul {
+      list-style: none;
+      display: flex; flex-direction: column; gap: 0.8rem;
+    }
+
+    .footer-col a {
+      color: var(--text-muted); text-decoration: none;
+      font-size: 14px; font-weight: 300;
+      transition: color 0.3s ease;
+    }
+
+    .footer-col a:hover { color: var(--text-light); }
+
+    .footer-bottom {
+      display: flex; justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: rgba(248, 240, 234, 0.3);
+      letter-spacing: 2px;
+      border-top: 1px solid rgba(248, 240, 234, 0.04);
+      padding-top: 2.5rem;
+      max-width: 1300px; margin: 0 auto;
+      font-weight: 300;
+    }
+
+    .footer-socials { display: flex; gap: 1.5rem; }
+
+    .footer-socials a {
+      color: var(--text-muted); text-decoration: none;
+      font-size: 13px; letter-spacing: 2px;
+      transition: color 0.3s ease;
+    }
+
+    .footer-socials a:hover { color: var(--accent-gold); }
+
+    /* ================================================================ */
+    /*  SCROLL REVEAL                                                   */
+    /* ================================================================ */
+    .reveal {
+      opacity: 0;
+      transform: translateY(50px) rotateX(5deg);
+      transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0) rotateX(0deg);
+    }
+
+    .reveal-delay-1 { transition-delay: 0.15s; }
+    .reveal-delay-2 { transition-delay: 0.3s; }
+    .reveal-delay-3 { transition-delay: 0.45s; }
+
+    /* SHIMMER */
+    @keyframes shimmer {
+      0% { background-position: -200% center; }
+      100% { background-position: 200% center; }
+    }
+
+    .shimmer-text {
+      background: linear-gradient(90deg, var(--text-light) 0%, var(--accent-gold) 25%, var(--text-light) 50%, var(--accent-champagne) 75%, var(--text-light) 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: shimmer 4s linear infinite;
+    }
+
+    /* ================================================================ */
+    /*  RESPONSIVE                                                      */
+    /* ================================================================ */
+    @media (max-width: 1024px) {
+      .nav-links { display: none; }
+      .nav-toggle { display: flex; }
+      .navbar { padding: 0 2rem; }
+      .explainer-wrapper { flex-direction: column; }
+      .explainer-left { width: 100%; height: 60vh; }
+      .explainer-right { width: 100%; }
+      .explainer-panel { padding: 4rem 3rem; }
+      .columns-grid, .cards-row { grid-template-columns: 1fr; }
+      .rail-track { width: 100%; flex-direction: column; height: auto; }
+      .rail-panel { width: 100%; height: 80vh; }
+      #horizontal-rail { height: auto; }
+      .footer-top { flex-direction: column; }
+      .footer-links-group { gap: 3rem; }
+      .footer-bottom { flex-direction: column; gap: 1rem; text-align: center; }
+      .showcase-inner { flex-direction: column; gap: 4rem; }
+      .product-3d-stage { width: 300px; height: 380px; }
+    }
+
+    @media (max-width: 768px) {
+      .navbar-inner { height: 70px; }
+      .nav-logo { font-size: 22px; letter-spacing: 4px; }
+      .newsletter-form { flex-direction: column; }
+      .newsletter-box { padding: 3rem 2rem; }
+      #reverse-columns { padding: 6rem 2rem; }
+      #look-grid { padding: 6rem 2rem; }
+      .footer-links-group { flex-direction: column; gap: 2rem; }
+      .showcase-stats { flex-wrap: wrap; gap: 2rem; }
+      .product-3d-stage { width: 260px; height: 340px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Fullscreen Preloader -->
+  <div id="loader">
+    <div class="loader-title">BLOOM</div>
+    <div class="loader-bar-bg">
+      <div class="loader-bar-fill" id="loader-bar"></div>
+    </div>
+    <div class="loader-percent" id="loader-percent">0%</div>
+  </div>
+
+  <!-- Cursor Glow Trail -->
+  <div class="cursor-glow" id="cursor-glow"></div>
+
+  <!-- Floating Particles -->
+  <div class="particles-container" id="particles"></div>
+
+  <!-- =================== NAVBAR =================== -->
+  <nav class="navbar" id="navbar">
+    <div class="navbar-inner">
+      <a href="#" class="nav-logo">BLOOM</a>
+      <ul class="nav-links">
+        <li><a href="#explainer">Story</a></li>
+        <li><a href="#horizontal-rail">Craft</a></li>
+        <li><a href="#reverse-columns">Gallery</a></li>
+        <li><a href="#look-grid">Collection</a></li>
+        <li><a href="#newsletter" class="nav-cta-btn">Shop Now</a></li>
+      </ul>
+      <div class="nav-toggle" id="nav-toggle" onclick="document.querySelector('.nav-links').classList.toggle('mobile-open')">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Scroll Progress Bar -->
+  <div class="progress-bar" id="progress-bar"></div>
+
+  <!-- =================== MAIN CONTENT =================== -->
+  <main>
+
+    <!-- SECTION 1: HERO SCROLL CANVAS -->
+    <section id="hero">
+      <div class="hero-container">
+        <video id="hero-video-fallback" autoplay loop muted playsinline preload="auto">
+          <source src="lipstick-story.mp4" type="video/mp4">
+        </video>
+        <canvas id="hero-canvas"></canvas>
+        <div class="hero-vignette"></div>
+
+        <div class="hero-overlay">
+          <div class="overlay-text text-bloom" id="overlay-1">BLOOM</div>
+          <div class="overlay-text text-subhead" id="overlay-2">A rose, reimagined.</div>
+          <div class="overlay-text text-statement" id="overlay-3">Petals become pigment.</div>
+          <div class="overlay-text text-statement" id="overlay-4">Pigment becomes couture.</div>
+          <div class="overlay-corner-text" id="overlay-5">One shade. Every bloom.</div>
+        </div>
+
+        <div class="scroll-indicator">
+          <span>Scroll to explore</span>
+          <div class="scroll-line"></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- 3D PRODUCT SHOWCASE (NEW!) -->
+    <section id="product-showcase">
+      <div class="showcase-bg-glow"></div>
+      <div class="showcase-inner">
+        <div class="product-3d-stage" id="product-stage">
+          <div class="product-3d-wrapper" id="product-3d">
+            <img src="images/lipstick-08-finished-standing.jpeg" alt="BLOOM Lipstick" class="product-3d-img">
+            <div class="product-orbit-ring"></div>
+            <div class="product-orbit-ring-2"></div>
+          </div>
+          <div class="product-reflection">
+            <img src="images/lipstick-08-finished-standing.jpeg" alt="Reflection">
+          </div>
+        </div>
+        <div class="showcase-text reveal">
+          <div class="showcase-tag">The Signature</div>
+          <h2 class="showcase-title">Born from<br>a Single Rose</h2>
+          <p class="showcase-desc">Each BLOOM lipstick begins its journey as a hand-selected crimson rose, transformed through botanical alchemy into a couture pigment of unmatched depth and luminosity.</p>
+          <div class="showcase-stats">
+            <div class="stat-item">
+              <span class="stat-number">12h</span>
+              <span class="stat-label">Hydration</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-number">100%</span>
+              <span class="stat-label">Botanical</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-number">01</span>
+              <span class="stat-label">Shade</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- SECTION 2: STICKY BLOOM-TO-BULLET EXPLAINER -->
+    <section id="explainer">
+      <div class="explainer-wrapper">
+        <div class="explainer-left">
+          <div class="explainer-img-container">
+            <img src="images/lipstick-01-rose-small-bud.jpeg" alt="The Bloom" class="explainer-img active" id="exp-img-1">
+            <img src="images/lipstick-05-rose-full-bloom.jpeg" alt="The Release" class="explainer-img" id="exp-img-2">
+            <img src="images/lipstick-07-pigment-mold.jpeg" alt="The Form" class="explainer-img" id="exp-img-3">
+            <img src="images/lipstick-08-finished-standing.jpeg" alt="The Finish" class="explainer-img" id="exp-img-4">
+          </div>
+        </div>
+        <div class="explainer-right">
+          <div class="explainer-panel" data-panel="1">
+            <span class="panel-num">Chapter 01</span>
+            <h2 class="panel-title">The Bloom</h2>
+            <p class="panel-body">A single crimson rose, cultivated under precise illumination. Every petal holds concentrated botanical essence, waiting to unleash its rich organic pigment.</p>
+          </div>
+          <div class="explainer-panel" data-panel="2">
+            <span class="panel-num">Chapter 02</span>
+            <h2 class="panel-title">The Release</h2>
+            <p class="panel-body">At peak maturity, delicate petals surrender their structure. They dissolve effortlessly into a fluid stream of luminous, velvety rouge.</p>
+          </div>
+          <div class="explainer-panel" data-panel="3">
+            <span class="panel-num">Chapter 03</span>
+            <h2 class="panel-title">The Form</h2>
+            <p class="panel-body">Poured into custom chrome bullet molds, molten pigment cools into immaculate architectural contours with a suede-matte finish.</p>
+          </div>
+          <div class="explainer-panel" data-panel="4">
+            <span class="panel-num">Chapter 04</span>
+            <h2 class="panel-title">The Finish</h2>
+            <p class="panel-body">Couture application delivered in one continuous fluid gesture. A weightless, high-impact formula that adorns lips with timeless rose elegance.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- SECTION 3: HORIZONTAL CRAFTSMANSHIP RAIL -->
+    <section id="horizontal-rail">
+      <div class="rail-track" id="rail-track">
+        <div class="rail-panel">
+          <video class="rail-bg-video" autoplay loop muted playsinline preload="auto">
+            <source src="videos/lipstick-v03-petals-release.mp4" type="video/mp4">
+          </video>
+          <div class="rail-content">
+            <span class="rail-subtitle">Craft 01</span>
+            <h3 class="rail-heading">Botanical Precision</h3>
+            <p class="rail-desc">Only hand-selected botanical petals pass our purity standards, ensuring an uncompromised depth of natural color.</p>
+          </div>
+        </div>
+        <div class="rail-panel">
+          <video class="rail-bg-video" autoplay loop muted playsinline preload="auto">
+            <source src="videos/lipstick-v04-pigment-forms.mp4" type="video/mp4">
+          </video>
+          <div class="rail-content">
+            <span class="rail-subtitle">Craft 02</span>
+            <h3 class="rail-heading">Liquid Alchemy</h3>
+            <p class="rail-desc">Heated at controlled micro-temperatures to bind floral oils with pure mineral pigments for ultimate glide.</p>
+          </div>
+        </div>
+        <div class="rail-panel">
+          <video class="rail-bg-video" autoplay loop muted playsinline preload="auto">
+            <source src="videos/lipstick-v05-lipstick-sets.mp4" type="video/mp4">
+          </video>
+          <div class="rail-content">
+            <span class="rail-subtitle">Craft 03</span>
+            <h3 class="rail-heading">Sculpted Perfection</h3>
+            <p class="rail-desc">Chilled rapid-setting creates a pristine bullet that maintains structural integrity across every stroke.</p>
+          </div>
+        </div>
+        <div class="rail-panel">
+          <video class="rail-bg-video" autoplay loop muted playsinline preload="auto">
+            <source src="videos/lipstick-v06-hand-picks-up.mp4" type="video/mp4">
+          </video>
+          <div class="rail-content">
+            <span class="rail-subtitle">Craft 04</span>
+            <h3 class="rail-heading">Tactile Luxury</h3>
+            <p class="rail-desc">Weighted magnetic casing crafted from heavy matte alloy, designed to snap shut with satisfying auditory elegance.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- SECTION 4: PARALLAX STATEMENT -->
+    <section id="parallax-statement">
+      <video class="parallax-video" id="parallax-img" autoplay loop muted playsinline preload="auto">
+        <source src="lipstick-story.mp4" type="video/mp4">
+      </video>
+      <div class="statement-content reveal">
+        <div class="statement-line"></div>
+        <blockquote class="statement-quote shimmer-text">
+          "Where nature yields to couture, elegance blooms eternal."
+        </blockquote>
+        <div class="statement-author">— BLOOM MAISON DE BEAUTÉ</div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: 3D TILT CARD COLUMNS -->
+    <section id="reverse-columns">
+      <div class="section-header reveal">
+        <span class="section-tag">The Artistry</span>
+        <h2 class="section-title">Crafted with Intention</h2>
+      </div>
+      <div class="columns-grid">
+        <div class="col-card col-up reveal reveal-delay-1">
+          <div class="col-card-inner tilt-card">
+            <img src="images/lipstick-06-petals-falling.jpeg" alt="Petal Fall" class="col-img">
+          </div>
+          <div class="col-caption">
+            <h4 class="col-title">The Petal Fall</h4>
+            <p class="col-text">Organic rose petals cascading into molten essence.</p>
+          </div>
+        </div>
+        <div class="col-card col-down reveal reveal-delay-2">
+          <div class="col-card-inner tilt-card">
+            <img src="images/lipstick-07-pigment-mold.jpeg" alt="Pigment Mold" class="col-img">
+          </div>
+          <div class="col-caption">
+            <h4 class="col-title">Chrome Mold</h4>
+            <p class="col-text">Precision casting for exact bullet geometry.</p>
+          </div>
+        </div>
+        <div class="col-card col-up reveal reveal-delay-3">
+          <div class="col-card-inner tilt-card">
+            <img src="images/lipstick-09-hand-picking-up.jpeg" alt="Application Gesture" class="col-img">
+          </div>
+          <div class="col-caption">
+            <h4 class="col-title">Sensory Touch</h4>
+            <p class="col-text">Designed to empower your daily beauty ritual.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: 3D COLLECTION CARDS -->
+    <section id="look-grid">
+      <div class="grid-header reveal">
+        <span class="grid-tag">The Collection</span>
+        <h2 class="grid-main-title">Icons of Bloom</h2>
+        <p class="grid-subtitle">Three signature editions. One timeless philosophy.</p>
+      </div>
+      <div class="cards-row">
+        <div class="look-card tilt-card reveal reveal-delay-1">
+          <div class="look-card-img-wrap">
+            <img src="images/lipstick-08-finished-standing.jpeg" alt="The Bullet" class="look-card-img">
+          </div>
+          <div class="look-card-info">
+            <span class="look-card-badge">Edition I</span>
+            <h3 class="look-card-name">The Bullet</h3>
+            <p class="look-card-desc">Pure matte scarlet bullet infused with cold-pressed rose seed oil for 12-hour hydration.</p>
+          </div>
+        </div>
+        <div class="look-card tilt-card reveal reveal-delay-2">
+          <div class="look-card-img-wrap">
+            <img src="images/lipstick-09-hand-picking-up.jpeg" alt="The Pickup" class="look-card-img">
+          </div>
+          <div class="look-card-info">
+            <span class="look-card-badge">Edition II</span>
+            <h3 class="look-card-name">The Pickup</h3>
+            <p class="look-card-desc">Ergonomic weighted metallic case engineered for balanced grip and seamless application.</p>
+          </div>
+        </div>
+        <div class="look-card tilt-card reveal reveal-delay-3">
+          <div class="look-card-img-wrap">
+            <img src="images/lipstick-10-woman-applying-front.jpeg" alt="The Finish" class="look-card-img">
+          </div>
+          <div class="look-card-info">
+            <span class="look-card-badge">Edition III</span>
+            <h3 class="look-card-name">The Finish</h3>
+            <p class="look-card-desc">Single-swipe opacity with soft-focus blurring pigments that enhance natural lip contours.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-divider"></div>
+
+    <!-- SECTION 7: NEWSLETTER -->
+    <section id="newsletter">
+      <video class="newsletter-bg-video" autoplay loop muted playsinline preload="auto">
+        <source src="videos/lipstick-v06-hand-picks-up.mp4" type="video/mp4">
+      </video>
+      <div class="newsletter-box tilt-card reveal">
+        <h2 class="newsletter-heading">Experience the Bloom</h2>
+        <p class="newsletter-subtext">Be the first to receive private invitations to limited couture shade drops and exclusive beauty masterclasses.</p>
+        <form class="newsletter-form" onsubmit="event.preventDefault(); this.querySelector('button').textContent = 'WELCOME ✦'; this.querySelector('input').value = '';">
+          <input type="email" placeholder="Enter your email address" required class="newsletter-input" id="newsletter-email">
+          <button type="submit" class="newsletter-btn" id="newsletter-submit">Subscribe</button>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =================== FOOTER =================== -->
+  <footer class="main-footer">
+    <div class="footer-top">
+      <div class="footer-brand-col">
+        <div class="footer-logo">BLOOM</div>
+        <p class="footer-tagline">Where nature yields to couture. A luxury lipstick born from a single blooming rose.</p>
+      </div>
+      <div class="footer-links-group">
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="#explainer">Our Story</a></li>
+            <li><a href="#horizontal-rail">Craftsmanship</a></li>
+            <li><a href="#look-grid">Collection</a></li>
+            <li><a href="#newsletter">Newsletter</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Brand</h4>
+          <ul>
+            <li><a href="#">About</a></li>
+            <li><a href="#">Press</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="#">Privacy</a></li>
+            <li><a href="#">Terms</a></li>
+            <li><a href="#">Shipping</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>&copy; 2026 BLOOM BEAUTY INC. ALL RIGHTS RESERVED.</div>
+      <div class="footer-socials">
+        <a href="#">Instagram</a>
+        <a href="#">Pinterest</a>
+        <a href="#">TikTok</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- GSAP & Lenis Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/lenis@1.1.9/dist/lenis.min.js"></script>
+
+  <script>
+    // =============================================================
+    // 1. Lenis Smooth Scrolling
+    // =============================================================
+    const lenis = new Lenis({ lerp: 0.08, autoRaf: false });
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add((time) => { lenis.raf(time * 1000); });
+    gsap.ticker.lagSmoothing(0);
+    gsap.registerPlugin(ScrollTrigger);
+
+    // =============================================================
+    // 2. Navbar Scroll Effect
+    // =============================================================
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 80);
+    });
+
+    // =============================================================
+    // 3. Cursor Glow Trail
+    // =============================================================
+    const cursorGlow = document.getElementById('cursor-glow');
+    let mouseX = 0, mouseY = 0;
+    document.addEventListener('mousemove', (e) => { mouseX = e.clientX; mouseY = e.clientY; });
+    function updateCursor() {
+      if (cursorGlow) {
+        cursorGlow.style.left = mouseX + 'px';
+        cursorGlow.style.top = mouseY + 'px';
+      }
+      requestAnimationFrame(updateCursor);
+    }
+    updateCursor();
+
+    // =============================================================
+    // 4. Floating Particles
+    // =============================================================
+    const particlesContainer = document.getElementById('particles');
+    for (let i = 0; i < 25; i++) {
+      const p = document.createElement('div');
+      p.className = 'particle';
+      p.style.left = Math.random() * 100 + '%';
+      p.style.animationDelay = Math.random() * 8 + 's';
+      p.style.animationDuration = (5 + Math.random() * 7) + 's';
+      const size = (2 + Math.random() * 4) + 'px';
+      p.style.width = size;
+      p.style.height = size;
+      particlesContainer.appendChild(p);
+    }
+
+    // =============================================================
+    // 5. 3D TILT EFFECT — Mouse-tracking perspective on cards
+    // =============================================================
+    const tiltCards = document.querySelectorAll('.tilt-card');
+
+    tiltCards.forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+
+        const rotateX = ((y - centerY) / centerY) * -12;
+        const rotateY = ((x - centerX) / centerX) * 12;
+
+        card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.03, 1.03, 1.03)`;
+      });
+
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
+        card.style.transition = 'transform 0.6s cubic-bezier(0.16, 1, 0.3, 1)';
+        setTimeout(() => { card.style.transition = ''; }, 600);
+      });
+
+      card.addEventListener('mouseenter', () => {
+        card.style.transition = 'none';
+      });
+    });
+
+    // =============================================================
+    // 6. 3D PRODUCT SHOWCASE — Mouse-tracking rotation
+    // =============================================================
+    const productStage = document.getElementById('product-stage');
+    const product3d = document.getElementById('product-3d');
+
+    if (productStage && product3d) {
+      productStage.addEventListener('mousemove', (e) => {
+        const rect = productStage.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+
+        const rotateY = ((x - centerX) / centerX) * 20;
+        const rotateX = ((y - centerY) / centerY) * -15;
+
+        product3d.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+      });
+
+      productStage.addEventListener('mouseleave', () => {
+        product3d.style.transition = 'transform 0.8s cubic-bezier(0.16, 1, 0.3, 1)';
+        product3d.style.transform = 'rotateX(0deg) rotateY(0deg)';
+        setTimeout(() => { product3d.style.transition = 'transform 0.1s ease-out'; }, 800);
+      });
+
+      // Gentle auto-float when not hovering
+      let autoRotateAngle = 0;
+      let isHovering = false;
+
+      productStage.addEventListener('mouseenter', () => { isHovering = true; });
+      productStage.addEventListener('mouseleave', () => { isHovering = false; });
+
+      function autoFloat() {
+        if (!isHovering) {
+          autoRotateAngle += 0.008;
+          const rx = Math.sin(autoRotateAngle * 1.3) * 4;
+          const ry = Math.sin(autoRotateAngle) * 6;
+          product3d.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`;
+        }
+        requestAnimationFrame(autoFloat);
+      }
+      autoFloat();
+    }
+
+    // =============================================================
+    // 7. Frame Loading & Canvas Setup
+    // =============================================================
+    const TOTAL_FRAMES = 200;
+    const frames = [];
+    let loadedCount = 0;
+    let currentFrameIndex = 0;
+
+    const canvas = document.getElementById('hero-canvas');
+    const ctx = canvas.getContext('2d');
+    const heroVideo = document.getElementById('hero-video-fallback');
+    const loaderBar = document.getElementById('loader-bar');
+    const loaderPercent = document.getElementById('loader-percent');
+    const loader = document.getElementById('loader');
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      renderCanvasFrame(currentFrameIndex);
+    }
+
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    function hideLoader() {
+      if (loader && !loader.classList.contains('hidden')) {
+        loader.classList.add('hidden');
+      }
+    }
+
+    setTimeout(hideLoader, 2000);
+
+    for (let i = 1; i <= TOTAL_FRAMES; i++) {
+      const img = new Image();
+      img.src = `frames/frame_${String(i).padStart(4, '0')}.jpg`;
+
+      img.onload = () => {
+        loadedCount++;
+        const percent = Math.floor((loadedCount / TOTAL_FRAMES) * 100);
+        if (loaderBar) loaderBar.style.width = percent + '%';
+        if (loaderPercent) loaderPercent.textContent = percent + '%';
+        if (i === 1) renderCanvasFrame(0);
+        if (loadedCount >= 10) hideLoader();
+      };
+
+      img.onerror = () => {
+        loadedCount++;
+        if (loadedCount >= 10) hideLoader();
+      };
+
+      frames.push(img);
+    }
+
+    // =============================================================
+    // 8. Canvas Rendering
+    // =============================================================
+    function renderCanvasFrame(index) {
+      const img = frames[index];
+      if (!img || !img.complete || img.naturalWidth === 0) return;
+
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      const canvasAspect = canvas.width / canvas.height;
+      const imgAspect = img.naturalWidth / img.naturalHeight;
+      let drawWidth, drawHeight, offsetX, offsetY;
+
+      if (canvasAspect > imgAspect) {
+        drawWidth = canvas.width;
+        drawHeight = canvas.width / imgAspect;
+        offsetX = 0;
+        offsetY = (canvas.height - drawHeight) / 2;
+      } else {
+        drawWidth = canvas.height * imgAspect;
+        drawHeight = canvas.height;
+        offsetX = (canvas.width - drawWidth) / 2;
+        offsetY = 0;
+      }
+
+      ctx.drawImage(img, offsetX, offsetY, drawWidth, drawHeight);
+    }
+
+    // =============================================================
+    // 9. Hero Pinned GSAP Scroll Scrubbing
+    // =============================================================
+    const progressBar = document.getElementById('progress-bar');
+    const overlay1 = document.getElementById('overlay-1');
+    const overlay2 = document.getElementById('overlay-2');
+    const overlay3 = document.getElementById('overlay-3');
+    const overlay4 = document.getElementById('overlay-4');
+    const overlay5 = document.getElementById('overlay-5');
+
+    gsap.to({}, {
+      scrollTrigger: {
+        trigger: '#hero',
+        pin: true,
+        start: 'top top',
+        end: '+=400%',
+        scrub: 0.1,
+        onUpdate: (self) => {
+          const progress = self.progress;
+
+          if (progressBar) progressBar.style.height = (progress * 100) + 'vh';
+
+          const targetFrame = Math.min(TOTAL_FRAMES - 1, Math.floor(progress * TOTAL_FRAMES));
+          if (targetFrame !== currentFrameIndex) {
+            currentFrameIndex = targetFrame;
+            renderCanvasFrame(currentFrameIndex);
+          }
+
+          if (heroVideo && heroVideo.duration) {
+            heroVideo.currentTime = progress * heroVideo.duration;
+          }
+
+          // 3D text entrances with rotateX
+          if (progress >= 0.05 && progress <= 0.15) overlay1.classList.add('active');
+          else overlay1.classList.remove('active');
+
+          if (progress >= 0.20 && progress <= 0.30) overlay2.classList.add('active');
+          else overlay2.classList.remove('active');
+
+          if (progress >= 0.40 && progress <= 0.50) overlay3.classList.add('active');
+          else overlay3.classList.remove('active');
+
+          if (progress >= 0.60 && progress <= 0.70) overlay4.classList.add('active');
+          else overlay4.classList.remove('active');
+
+          if (progress >= 0.80 && progress <= 0.90) overlay5.classList.add('active');
+          else overlay5.classList.remove('active');
+        }
+      }
+    });
+
+    // =============================================================
+    // 10. 3D Parallax Depth for Product Showcase on Scroll
+    // =============================================================
+    if (productStage) {
+      gsap.fromTo('#product-showcase .showcase-text', 
+        { x: 100, opacity: 0, rotateY: -8 },
+        {
+          x: 0, opacity: 1, rotateY: 0,
+          scrollTrigger: {
+            trigger: '#product-showcase',
+            start: 'top 70%',
+            end: 'top 20%',
+            scrub: 1
+          }
+        }
+      );
+
+      gsap.fromTo(productStage, 
+        { scale: 0.8, opacity: 0, rotateY: 15 },
+        {
+          scale: 1, opacity: 1, rotateY: 0,
+          scrollTrigger: {
+            trigger: '#product-showcase',
+            start: 'top 80%',
+            end: 'top 30%',
+            scrub: 1
+          }
+        }
+      );
+    }
+
+    // =============================================================
+    // 11. Sticky Explainer Image Switcher
+    // =============================================================
+    const panelImages = [
+      document.getElementById('exp-img-1'),
+      document.getElementById('exp-img-2'),
+      document.getElementById('exp-img-3'),
+      document.getElementById('exp-img-4')
+    ];
+
+    const explainerPanels = document.querySelectorAll('.explainer-panel');
+
+    const explainerObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const panelNum = parseInt(entry.target.getAttribute('data-panel'), 10) - 1;
+          explainerPanels.forEach(p => p.classList.remove('in-view'));
+          entry.target.classList.add('in-view');
+          panelImages.forEach((img, idx) => {
+            img.classList.toggle('active', idx === panelNum);
+          });
+        }
+      });
+    }, { root: null, threshold: 0.5 });
+
+    explainerPanels.forEach(panel => explainerObserver.observe(panel));
+
+    // =============================================================
+    // 12. Horizontal Craftsmanship Rail
+    // =============================================================
+    const railTrack = document.getElementById('rail-track');
+
+    if (window.innerWidth > 1024) {
+      gsap.to(railTrack, {
+        x: () => -(railTrack.scrollWidth - window.innerWidth),
+        ease: 'none',
+        scrollTrigger: {
+          trigger: '#horizontal-rail',
+          pin: true,
+          scrub: 1,
+          start: 'top top',
+          end: () => '+=' + (railTrack.scrollWidth - window.innerWidth),
+          invalidateOnRefresh: true
+        }
+      });
+    }
+
+    // =============================================================
+    // 13. 3D Parallax Statement — Text rotates in as you scroll
+    // =============================================================
+    gsap.to('#parallax-img', {
+      yPercent: 20,
+      ease: 'none',
+      scrollTrigger: {
+        trigger: '#parallax-statement',
+        start: 'top bottom',
+        end: 'bottom top',
+        scrub: true
+      }
+    });
+
+    gsap.fromTo('#parallax-statement .statement-content', 
+      { rotateX: 10, translateZ: -100, opacity: 0 },
+      {
+        rotateX: 0, translateZ: 0, opacity: 1,
+        scrollTrigger: {
+          trigger: '#parallax-statement',
+          start: 'top 70%',
+          end: 'top 20%',
+          scrub: 1
+        }
+      }
+    );
+
+    // =============================================================
+    // 14. Reverse Columns 3D Parallax
+    // =============================================================
+    gsap.utils.toArray('.col-up .col-img').forEach(img => {
+      gsap.to(img, {
+        yPercent: -20,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: '#reverse-columns',
+          start: 'top bottom',
+          end: 'bottom top',
+          scrub: true
+        }
+      });
+    });
+
+    gsap.utils.toArray('.col-down .col-img').forEach(img => {
+      gsap.to(img, {
+        yPercent: 20,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: '#reverse-columns',
+          start: 'top bottom',
+          end: 'bottom top',
+          scrub: true
+        }
+      });
+    });
+
+    // 3D entrance for collection cards
+    gsap.utils.toArray('.look-card').forEach((card, i) => {
+      gsap.fromTo(card, 
+        { y: 80, rotateX: 8, rotateY: i % 2 === 0 ? -5 : 5, opacity: 0, scale: 0.92 },
+        {
+          y: 0, rotateX: 0, rotateY: 0, opacity: 1, scale: 1,
+          scrollTrigger: {
+            trigger: card,
+            start: 'top 85%',
+            end: 'top 50%',
+            scrub: 1
+          }
+        }
+      );
+    });
+
+    // =============================================================
+    // 15. Scroll Reveal Observer
+    // =============================================================
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { root: null, threshold: 0.15 });
+
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    // =============================================================
+    // 16. Newsletter 3D tilt on scroll
+    // =============================================================
+    gsap.fromTo('.newsletter-box', 
+      { rotateX: 6, y: 60, opacity: 0 },
+      {
+        rotateX: 0, y: 0, opacity: 1,
+        scrollTrigger: {
+          trigger: '#newsletter',
+          start: 'top 75%',
+          end: 'top 35%',
+          scrub: 1
+        }
+      }
+    );
+
+    ScrollTrigger.refresh();
+  </script>
+</body>
+</html>
